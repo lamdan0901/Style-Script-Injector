@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Style Script Injector</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="icon.png" alt="" class="brand-icon" />
+          <div>
+            <h1 class="brand-title">Style Script Injector</h1>
+            <p id="activeHost" class="brand-subtitle">Loading active tab…</p>
+          </div>
+        </div>
+      </header>
+
+      <section id="permissionBanner" class="banner banner-warning hidden">
+        <div class="banner-title">Enable "Allow user scripts"</div>
+        <p class="banner-text">
+          Chrome requires the <strong>Allow user scripts</strong> toggle to be enabled in Extension
+          Settings before custom scripts can run on any site.
+        </p>
+        <div class="banner-actions">
+          <button id="openSettingsBtn" type="button" class="btn btn-warning btn-sm">
+            Open Extension Settings
+          </button>
+          <button id="recheckBtn" type="button" class="btn btn-ghost btn-sm">Recheck</button>
+        </div>
+      </section>
+
+      <section id="restrictedBanner" class="banner banner-muted hidden">
+        <div class="banner-text">
+          Browser internal pages cannot be modified, but you can still view and delete saved scripts
+          below.
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="field">
+          <div class="field-header">
+            <label for="patternInput" class="label">Target URL / Pattern</label>
+            <div class="scope-pills">
+              <button id="scopeSiteBtn" type="button" class="pill active">Entire Site</button>
+              <button id="scopeExactBtn" type="button" class="pill">Exact URL</button>
+            </div>
+          </div>
+          <input
+            id="patternInput"
+            type="text"
+            class="input mono"
+            placeholder="https://example.com/*"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="field">
+          <label for="nameInput" class="label">Label (optional)</label>
+          <input
+            id="nameInput"
+            type="text"
+            class="input"
+            placeholder="e.g. Limit image dimensions"
+          />
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label for="codeInput" class="label">Script (JavaScript)</label>
+            <span class="hint">Runs at document_idle</span>
+          </div>
+          <textarea
+            id="codeInput"
+            class="textarea mono"
+            rows="4"
+            spellcheck="false"
+            placeholder='document.querySelectorAll("img").forEach(el => el.style = "max-height: 300px !important; max-width: 300px !important; min-height: 0 !important;");'
+          ></textarea>
+        </div>
+
+        <div class="actions-row">
+          <button id="applyBtn" type="button" class="btn btn-primary">Apply</button>
+          <button id="applyReloadBtn" type="button" class="btn btn-accent">Apply + Reload</button>
+        </div>
+
+        <div id="statusBanner" class="status hidden" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="saved-section">
+        <div class="section-header">
+          <h2 class="section-title">Applied Scripts</h2>
+          <span id="scriptsCount" class="count-badge">0</span>
+        </div>
+        <div id="scriptsEmpty" class="empty-state">No applied scripts yet.</div>
+        <ul id="scriptsList" class="scripts-list"></ul>
+      </section>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

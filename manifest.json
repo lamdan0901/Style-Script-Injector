@@ -1,14 +1,39 @@
 {
   "manifest_version": 3,
   "name": "Style Script Injector",
-  "version": "1.1.1",
-  "description": "Inject per-site CSS/JS. Bitbucket PR tabs; Facebook hide No More Stories.",
+  "version": "1.2.1",
+  "description": "Inject per-site CSS/JS and apply custom user scripts to any website.",
   "icons": {
     "16": "icon.png",
     "48": "icon.png",
     "128": "icon.png"
   },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png",
+    "default_title": "Style Script Injector"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "userScripts",
+    "scripting",
+    "webNavigation",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
   "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["redirects/page-detector.js"],
+      "run_at": "document_start"
+    },
     {
       "matches": ["https://bitbucket.org/*"],
       "css": ["sites/bitbucket/styles.css"]

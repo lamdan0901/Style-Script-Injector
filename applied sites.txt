@@ -1,0 +1,2 @@
+https://freedium-mirror.cfd: 
+document.querySelectorAll("img").forEach(el=>el.style = "max-height: 300px !important; max-width: 300px !important; min-height: 0 !important;");
